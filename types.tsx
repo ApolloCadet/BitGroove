@@ -8,7 +8,7 @@ export interface AlbumFormData {
 }
 
 export interface Album {
-  id: string
+  id: number
   title: string
   artist: string
   year: number
@@ -25,7 +25,7 @@ export interface Album {
 }
 
 export interface WishlistItem {
-  id: string
+  id: number
   title: string
   artist: string
   year: number
