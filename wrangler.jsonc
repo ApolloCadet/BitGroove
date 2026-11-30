@@ -15,6 +15,14 @@
 	"images": {
 		"binding": "IMAGES"
 	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "bit-groove",
+			"database_id": "6b4ecb70-a931-4d24-8c0a-fdfb98918f2c",
+			"migrations_dir": "migrations"
+		}
+	],
 	"observability": {
 		"enabled": true
 	},
