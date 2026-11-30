@@ -16,6 +16,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 
   return (
     <html lang="en">
+      <link rel="icon" type="image/png" href="/favicon.png" />
       <body>
         <div style={{ display: 'flex', minHeight: '100vh', background: '#24243A' }}>
           {/* Desktop Sidebar */}
