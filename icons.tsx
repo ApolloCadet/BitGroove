@@ -49,11 +49,11 @@ export function PixelCD({ size = 24, color = '#91C9AD' }: { size?: number; color
 
 export function PixelNote({ size = 16, color = '#F2C66D' }: { size?: number; color?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 8 10" className="pixel-art" style={{ imageRendering: 'pixelated' }}>
-      <rect x="2" y="0" width="5" height="1" fill={color} />
-      <rect x="2" y="1" width="1" height="6" fill={color} />
-      <rect x="1" y="5" width="3" height="2" rx="1" fill={color} />
+    <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24">
+      <path d="M0 0h24v24H0z" fill="none" />
+      <path fill={color} d="M21 1v1h-3v1h-3v1h-4v1H8v1H6v10H3v1H2v1H1v3h1v1h1v1h4v-1h1v-1h1V11h2v-1h4V9h3V8h2v5h-3v1h-1v1h-1v3h1v1h1v1h4v-1h1v-1h1V1zM3 21v-3h4v3zM18 6v1h-3v1h-4v1H8V7h3V6h4V5h3V4h3v2zm-1 12v-3h4v3z" />
     </svg>
+
   )
 }
 
