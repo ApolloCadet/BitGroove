@@ -30,10 +30,10 @@ export default function Settings() {
       <Section title="PROFILE">
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
           <div><label style={labelStyle}>Display Name</label><input className="input-pixel" style={inputStyle} value={name} onChange={e => setName(e.target.value)} /></div>
-          <div><label style={labelStyle}>Email</label><input className="input-pixel" style={inputStyle} value={email} onChange={e => setEmail(e.target.value)} /></div>
+          {/* <div><label style={labelStyle}>Email</label><input className="input-pixel" style={inputStyle} value={email} onChange={e => setEmail(e.target.value)} /></div> */}
         </div>
       </Section>
-      <Section title="DISPLAY PREFERENCES">
+      {/* <Section title="DISPLAY PREFERENCES">
         <div style={{ display: 'flex', gap: 10, marginBottom: 4 }}>
           {(['dark', 'light'] as const).map(t => (
             <button key={t} onClick={() => setTheme(t)} className="btn-pixel" style={{ padding: '8px 20px', background: theme === t ? '#F2C66D' : 'transparent', color: theme === t ? '#24243A' : '#A69BC8', border: '2px solid ' + (theme === t ? '#F2C66D' : 'rgba(166,155,200,0.3)') }}>
@@ -42,18 +42,18 @@ export default function Settings() {
           ))}
         </div>
         <div style={{ fontSize: 12, color: '#A69BC8', marginTop: 8 }}>Light theme coming soon!</div>
-      </Section>
+      </Section> */}
       <Section title="COLLECTION PREFERENCES">
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
           <div>
             <label style={labelStyle}>Default Format</label>
-            <select className="input-pixel" style={{ ...inputStyle }} value={defaultFormat} onChange={e => setDefaultFormat(e.target.value)}>
+            <select disabled className="input-pixel" style={{ ...inputStyle }} value={defaultFormat} onChange={e => setDefaultFormat(e.target.value)}>
               <option value="vinyl">Vinyl</option><option value="cd">CD</option><option value="cassette">Cassette</option>
             </select>
           </div>
           <div>
             <label style={labelStyle}>Currency</label>
-            <select className="input-pixel" style={{ ...inputStyle }} value={currency} onChange={e => setCurrency(e.target.value)}>
+            <select disabled className="input-pixel" style={{ ...inputStyle }} value={currency} onChange={e => setCurrency(e.target.value)}>
               <option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option>
             </select>
           </div>
