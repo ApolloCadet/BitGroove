@@ -4,6 +4,12 @@ import StatCard from "@/components/statCard"
 import { useAppData } from "@/components/appDataProvider";
 import { PixelStar, PixelVinyl } from "@/icons"
 import { useMemo } from "react"
+const getMonthName = (month: string) => {
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+  // return month
+  return months[parseInt(month, 10) - 1]
+}
 import { Bar, BarChart, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
 
 export default function Statistics() {
@@ -25,7 +31,7 @@ export default function Statistics() {
   const monthData = useMemo(() => {
     const counts: Record<string, number> = {}
     albums.forEach(a => { const m = a.addedDate.slice(0, 7); counts[m] = (counts[m] || 0) + 1 })
-    return Object.entries(counts).sort().slice(-8).map(([m, c]) => ({ month: m.slice(5), count: c }))
+    return Object.entries(counts).sort().slice(-8).map(([m, c]) => ({ month: `${getMonthName(m.slice(5))} ${m.slice(0, 4)}`, count: c }))
   }, [albums])
 
   if (loading) return <p style={{ padding: 28, color: '#A69BC8' }}>LOADING COLLECTION STATISTICS…</p>;
@@ -76,9 +82,9 @@ export default function Statistics() {
         {/* Monthly acquisitions bar chart */}
         <div className="card-pixel" style={{ background: '#2a2845', padding: '20px 22px' }}>
           <div style={{ fontFamily: 'Press Start 2P', fontSize: 9, color: '#F2C66D', marginBottom: 16 }}>ALBUMS BY MONTH</div>
-          <ResponsiveContainer width="100%" height={160}>
-            <BarChart data={monthData} barSize={18}>
-              <XAxis dataKey="month" tick={{ fill: '#A69BC8', fontSize: 10, fontFamily: 'Space Mono' }} axisLine={false} tickLine={false} />
+          <ResponsiveContainer width="100%" height={180}>
+            <BarChart data={monthData} barSize={18} margin={{ top: 0, right: 0, left: 8, bottom: 0 }}>
+              <XAxis dataKey="month" angle={-45} height={50} interval={0} tick={{ fill: '#A69BC8', fontSize: 10, fontFamily: 'Space Mono', textAnchor: 'end' }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fill: '#A69BC8', fontSize: 10 }} axisLine={false} tickLine={false} width={20} />
               <Tooltip contentStyle={{ background: '#39365B', border: '2px solid rgba(166,155,200,0.3)', color: '#FFF2D5', fontFamily: 'Outfit', fontSize: 12 }} cursor={{ fill: 'rgba(166,155,200,0.07)' }} />
               <Bar dataKey="count" fill="#E87575" radius={[2, 2, 0, 0]} />
