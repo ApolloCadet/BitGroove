@@ -31,7 +31,7 @@ export default function Discover({ onSave, onBack }: { onSave: (a: Album) => voi
 
   const handleSave = (form: AlbumFormData) => {
     const album: Album = {
-      id: Date.now().toString(),
+      id: Date.now(),
       title: form.title, artist: form.artist, year: parseInt(form.year) || 2024,
       genre: form.genre, format: form.format, condition: form.condition,
       rating: form.rating, purchasePrice: parseFloat(form.purchasePrice) || 0,

@@ -1,21 +1,24 @@
 "use client";
 
 import FormatBadge from "@/components/formatBadge";
-import { INITIAL_WISHLIST } from "@/defaultData";
+import { useAppData } from "@/components/appDataProvider";
 import { Condition, CONDITIONS, Format, Priority, WishlistItem } from "@/types";
 import { useState } from "react";
 
 const priorityColors: Record<Priority, string> = { low: '#91C9AD', medium: '#F2C66D', high: '#E87575' }
 
-export default function Wishlist({ wishlist, onMoveToCollection, onAddWishlist }: { wishlist: WishlistItem[]; onMoveToCollection: (id: string, form: { format: Format; condition: Condition; price: string; date: string }) => void; onAddWishlist: (item: WishlistItem) => void }) {
-  if (!wishlist) wishlist = INITIAL_WISHLIST
+export default function Wishlist({ onMoveToCollection, onAddWishlist }: { onMoveToCollection?: (id: number, form: { format: Format; condition: Condition; price: string; date: string }) => void; onAddWishlist?: (item: WishlistItem) => void }) {
+  const { wishlist, loading, error } = useAppData();
 
-  const [moveId, setMoveId] = useState<string | null>(null)
+  const [moveId, setMoveId] = useState<number | null>(null)
   const [moveForm, setMoveForm] = useState({ format: 'vinyl' as Format, condition: 'Very Good' as Condition, price: '', date: new Date().toISOString().slice(0, 10) })
   const totalCost = wishlist.reduce((s, w) => s + w.targetPrice, 0)
   const highCount = wishlist.filter(w => w.priority === 'high').length
 
   const inputStyle = { width: '100%', height: 36, padding: '0 10px', fontSize: 13, borderRadius: 0 }
+
+  if (loading) return <p style={{ padding: 28, color: '#A69BC8' }}>LOADING YOUR WISHLIST…</p>;
+  if (error) return <p role="alert" style={{ padding: 28, color: '#E87575' }}>Could not load your wishlist: {error}</p>;
 
   return (
     <div style={{ padding: '24px 28px 40px' }}>
@@ -97,7 +100,7 @@ export default function Wishlist({ wishlist, onMoveToCollection, onAddWishlist }
                 </div>
               </div>
               <div className="flex gap-3">
-                <button className="btn-pixel" onClick={() => { onMoveToCollection(moveId, moveForm); setMoveId(null) }} style={{ background: '#91C9AD', color: '#24243A', padding: '10px 20px', flex: 1 }}>CONFIRM ▶</button>
+                <button className="btn-pixel" onClick={() => { onMoveToCollection?.(moveId, moveForm); setMoveId(null) }} style={{ background: '#91C9AD', color: '#24243A', padding: '10px 20px', flex: 1 }}>CONFIRM ▶</button>
                 <button className="btn-pixel" onClick={() => setMoveId(null)} style={{ background: 'transparent', border: '2px solid rgba(166,155,200,0.3)', color: '#A69BC8', padding: '10px 20px' }}>CANCEL</button>
               </div>
             </div>

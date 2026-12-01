@@ -6,7 +6,7 @@ import { Album } from "@/types";
 
 import { useState } from "react"
 
-export default function AlbumDetail({ album, onBack, onEdit, onDelete }: { album: Album; onBack: () => void; onEdit: (a: Album) => void; onDelete: (id: string) => void }) {
+export default function AlbumDetail({ album, onBack, onEdit, onDelete }: { album: Album; onBack: () => void; onEdit: (a: Album) => void; onDelete: (id: number) => void }) {
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
 
   return (

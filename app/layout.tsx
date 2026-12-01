@@ -4,6 +4,7 @@ import { PixelVinyl } from "@/icons";
 import { Sidebar } from "@/components/sidebar";
 import { MobileNav } from "@/components/mobileNav";
 import { Header } from "@/components/header";
+import { AppDataProvider } from "@/components/appDataProvider";
 
 export const metadata: Metadata = {
   title: "Bit Groove",
@@ -27,9 +28,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {/* Main */}
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
             <Header />
-            <main style={{ flex: 1, overflow: 'auto', paddingBottom: isMobile ? 70 : 0 }}>
-              {children}
-            </main>
+            <AppDataProvider>
+              <main style={{ flex: 1, overflow: 'auto', paddingBottom: 30 }}>
+                {children}
+              </main>
+            </AppDataProvider>
           </div>
 
           {/* Mobile nav */}

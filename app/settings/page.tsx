@@ -3,8 +3,8 @@
 import { useState } from "react"
 
 export default function Settings() {
-  const [name, setName] = useState('Alex')
-  const [email, setEmail] = useState('alex@groovebox.app')
+  const [name, setName] = useState('Apollo')
+  const [email, setEmail] = useState('apollo@groovebox.app')
   const [theme, setTheme] = useState<'dark' | 'light'>('dark')
   const [currency, setCurrency] = useState('USD')
   const [defaultFormat, setDefaultFormat] = useState('vinyl')

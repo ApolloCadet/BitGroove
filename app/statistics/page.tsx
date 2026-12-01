@@ -1,14 +1,13 @@
 "use client";
 
 import StatCard from "@/components/statCard"
-import { INITIAL_ALBUMS } from "@/defaultData";
+import { useAppData } from "@/components/appDataProvider";
 import { PixelStar, PixelVinyl } from "@/icons"
-import { Album } from "@/types"
 import { useMemo } from "react"
 import { Bar, BarChart, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
 
-export default function Statistics({ albums }: { albums: Album[] }) {
-  if (!albums) albums = INITIAL_ALBUMS
+export default function Statistics() {
+  const { albums, loading, error } = useAppData();
 
   const total = albums.length
   const totalSpent = albums.reduce((s, a) => s + a.purchasePrice, 0)
@@ -28,6 +27,9 @@ export default function Statistics({ albums }: { albums: Album[] }) {
     albums.forEach(a => { const m = a.addedDate.slice(0, 7); counts[m] = (counts[m] || 0) + 1 })
     return Object.entries(counts).sort().slice(-8).map(([m, c]) => ({ month: m.slice(5), count: c }))
   }, [albums])
+
+  if (loading) return <p style={{ padding: 28, color: '#A69BC8' }}>LOADING COLLECTION STATISTICS…</p>;
+  if (error) return <p role="alert" style={{ padding: 28, color: '#E87575' }}>Could not load collection statistics: {error}</p>;
 
   return (
     <div style={{ padding: '24px 28px 40px' }}>

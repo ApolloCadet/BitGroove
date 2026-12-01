@@ -2,13 +2,13 @@
 
 import AlbumCardGrid from "@/components/albumCardGrid";
 import AlbumCardList from "@/components/albumCardList";
-import { INITIAL_ALBUMS } from "@/defaultData";
+import { useAppData } from "@/components/appDataProvider";
 import { PixelVinyl } from "@/icons";
 import { Album } from "@/types";
 import { useMemo, useState } from "react";
 
-export default function Collection({ albums, onAlbum, onAddAlbum }: { albums: Album[]; onAlbum: (a: Album) => void; onAddAlbum: () => void }) {
-  if (!albums) albums = INITIAL_ALBUMS
+export default function Collection({ onAlbum, onAddAlbum }: { onAlbum?: (a: Album) => void; onAddAlbum?: () => void }) {
+  const { albums, loading, error } = useAppData();
   const [search, setSearch] = useState('')
   const [format, setFormat] = useState<string>('all')
   const [genre, setGenre] = useState<string>('all')
@@ -28,6 +28,9 @@ export default function Collection({ albums, onAlbum, onAddAlbum }: { albums: Al
     else arr = [...arr].sort((a, b) => b.addedDate.localeCompare(a.addedDate))
     return arr
   }, [albums, search, format, genre, sort])
+
+  if (loading) return <p style={{ padding: 28, color: '#A69BC8' }}>LOADING YOUR COLLECTION…</p>;
+  if (error) return <p role="alert" style={{ padding: 28, color: '#E87575' }}>Could not load your collection: {error}</p>;
 
   return (
     <div style={{ padding: '24px 28px 40px' }}>
@@ -64,15 +67,15 @@ export default function Collection({ albums, onAlbum, onAddAlbum }: { albums: Al
           </div>
           <div style={{ fontFamily: 'Press Start 2P', fontSize: 10, color: '#A69BC8', marginBottom: 12 }}>NO ALBUMS FOUND</div>
           <p style={{ color: '#A69BC8', fontSize: 14, marginBottom: 20 }}>Try adjusting your filters or add your first album.</p>
-          <button className="btn-pixel" onClick={onAddAlbum} style={{ background: '#E87575', color: '#FFF2D5', padding: '10px 20px' }}>ADD YOUR FIRST ALBUM</button>
+          <button className="btn-pixel" onClick={() => onAddAlbum?.()} style={{ background: '#E87575', color: '#FFF2D5', padding: '10px 20px' }}>ADD YOUR FIRST ALBUM</button>
         </div>
       ) : view === 'grid' ? (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: 16 }}>
-          {filtered.map(a => <AlbumCardGrid key={a.id} album={a} onClick={() => onAlbum(a)} />)}
+          {filtered.map(a => <AlbumCardGrid key={a.id} album={a} onClick={() => onAlbum?.(a)} />)}
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          {filtered.map(a => <AlbumCardList key={a.id} album={a} onClick={() => onAlbum(a)} />)}
+          {filtered.map(a => <AlbumCardList key={a.id} album={a} onClick={() => onAlbum?.(a)} />)}
         </div>
       )}
     </div>
