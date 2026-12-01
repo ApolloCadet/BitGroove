@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "../styles/globals.scss";
-import { PixelVinyl } from "@/icons";
 import { Sidebar } from "@/components/sidebar";
 import { MobileNav } from "@/components/mobileNav";
 import { Header } from "@/components/header";

@@ -3,7 +3,7 @@
 import AlbumArt from "@/components/albumArt";
 import StatCard from "@/components/statCard";
 import { useAppData } from "@/components/appDataProvider";
-import { PixelCD, PixelVinyl } from "@/icons";
+import { BitGrooveIcon, PixelCassette, PixelCD, PixelHeart, PixelVinyl } from "@/icons";
 import { Album } from "@/types";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 
@@ -11,7 +11,7 @@ export default function Dashboard({ onAlbum }: { onAlbum?: (a: Album) => void })
   const { albums, wishlist, loading, error } = useAppData();
   if (loading) return <p style={{ padding: 28, color: '#A69BC8' }}>LOADING YOUR COLLECTION…</p>;
   if (error) return <p role="alert" style={{ padding: 28, color: '#E87575' }}>Could not load your collection: {error}</p>;
-  const recent = [...albums].sort((a, b) => b.addedDate.localeCompare(a.addedDate)).slice(0, 6)
+  const recent = [...albums].sort((a, b) => b.addedDate.localeCompare(a.addedDate)).slice(0, 12)
   const vinylCount = albums.filter(a => a.format === 'vinyl').length
   const cdCount = albums.filter(a => a.format === 'cd').length
   const cassetteCount = albums.filter(a => a.format === 'cassette').length
@@ -31,25 +31,29 @@ export default function Dashboard({ onAlbum }: { onAlbum?: (a: Album) => void })
           <p style={{ color: '#A69BC8', fontSize: 14, marginTop: 8 }}>Your collection is sounding great today.</p>
         </div>
         <div style={{ position: 'relative', opacity: 0.3 }}>
-          <PixelVinyl size={80} color="#F2C66D" spin />
+          <BitGrooveIcon size={80} color="#F2C66D" spin />
         </div>
       </div>
 
       {/* Stat cards */}
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: "flex-start", gap: 16, marginBottom: 28 }}>
-        <StatCard label="Total Albums" value={albums.length} sub="in collection" color="#F2C66D" icon={<PixelVinyl size={24} color="#F2C66D" />} />
+        <StatCard label="Total Albums" value={albums.length} sub="in collection" color="#F2C66D" icon={<BitGrooveIcon size={24} color="#F2C66D" />} />
         <StatCard label="Vinyl Records" value={vinylCount} sub="pressed to wax" color="#E87575" icon={<PixelVinyl size={24} color="#E87575" />} />
-        <StatCard label="CDs & Cassettes" value={cdCount + cassetteCount} sub={`${cdCount} CDs · ${cassetteCount} tapes`} color="#91C9AD" icon={<PixelCD size={22} color="#91C9AD" />} />
-        <StatCard label="Wishlist" value={wishlist.length} sub="albums to find" color="#F4A987" icon={<span style={{ fontSize: 22, color: '#F4A987' }}>♥</span>} />
+
+        <StatCard label="CDs" value={cdCount} sub={``} color="#91C9AD" icon={<PixelCD size={24} color="#91C9AD" />} />
+
+        <StatCard label="Cassettes" value={cassetteCount} sub={``} color="#91C9AD" icon={<PixelCassette size={24} color="#91C9AD" />} />
+
+        <StatCard label="Wishlist" value={wishlist.length} sub="albums to find" color="#F4A987" icon={<PixelHeart size={24} color="#F4A987" />} />
       </div>
 
       {/* Recently Added + Pie Chart */}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20, marginBottom: 28 }}>
         {/* Recently Added */}
-        <div className="card-pixel" style={{ background: '#2a2845', padding: '20px 22px' }}>
+        <div className="card-pixel" style={{ background: '#2a2845', padding: '20px 22px', maxWidth: 600 }}>
           <div className="flex items-center justify-between" style={{ marginBottom: 16, width: '100%' }}>
             <span style={{ fontFamily: 'Press Start 2P', fontSize: 9, color: '#F2C66D' }}>RECENTLY ADDED</span>
-            <a href="collection" style={{ fontFamily: 'Press Start 2P', fontSize: 7, color: '#A69BC8', background: 'none', border: 'none', cursor: 'pointer' }}>SEE ALL →</a>
+            <a href="collection" style={{ fontFamily: 'Press Start 2P', fontSize: 7, color: '#A69BC8', background: 'none', border: 'none', cursor: 'pointer' }}>SEE YOUR WHOLE COLLECTION →</a>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
             {recent.map(a => (

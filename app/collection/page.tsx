@@ -3,12 +3,18 @@
 import AlbumCardGrid from "@/components/albumCardGrid";
 import AlbumCardList from "@/components/albumCardList";
 import { useAppData } from "@/components/appDataProvider";
-import { PixelVinyl } from "@/icons";
+import StatCard from "@/components/statCard";
+import { BitGrooveIcon, PixelCassette, PixelCD, PixelVinyl } from "@/icons";
 import { Album } from "@/types";
 import { useMemo, useState } from "react";
 
 export default function Collection({ onAlbum, onAddAlbum }: { onAlbum?: (a: Album) => void; onAddAlbum?: () => void }) {
-  const { albums, loading, error } = useAppData();
+  const { albums, wishlist, loading, error } = useAppData();
+
+  const vinylCount = albums.filter(a => a.format === 'vinyl').length
+  const cdCount = albums.filter(a => a.format === 'cd').length
+  const cassetteCount = albums.filter(a => a.format === 'cassette').length
+
   const [search, setSearch] = useState('')
   const [format, setFormat] = useState<string>('all')
   const [genre, setGenre] = useState<string>('all')
@@ -34,6 +40,21 @@ export default function Collection({ onAlbum, onAddAlbum }: { onAlbum?: (a: Albu
 
   return (
     <div style={{ padding: '24px 28px 40px' }}>
+
+      {/* Stat cards */}
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: "flex-start", gap: 16, marginBottom: 28 }}>
+
+        <StatCard label="Total Albums" value={albums.length} sub="in collection" color="#F2C66D" icon={<BitGrooveIcon size={24} color="#F2C66D" />} />
+
+        <StatCard label="Vinyl Records" value={vinylCount} sub="pressed to wax" color="#E87575" icon={<PixelVinyl size={24} color="#E87575" />} />
+
+        <StatCard label="CDs" value={cdCount} sub={``} color="#91C9AD" icon={<PixelCD size={24} color="#91C9AD" />} />
+
+        <StatCard label="Cassettes" value={cassetteCount} sub={``} color="#91C9AD" icon={<PixelCassette size={24} color="#91C9AD" />
+        } />
+
+        {/* <StatCard label="Wishlist" value={wishlist.length} sub="albums to find" color="#F4A987" icon={<span style={{ fontSize: 22, color: '#F4A987' }}>♥</span>} /> */}
+      </div>
       {/* Controls */}
       <div className="flex items-center gap-3 flex-wrap" style={{ marginBottom: 20 }}>
         <div style={{ position: 'relative', flex: 1, minWidth: 200 }}>

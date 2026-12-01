@@ -4,6 +4,7 @@ import FormatBadge from "@/components/formatBadge";
 import { useAppData } from "@/components/appDataProvider";
 import { Condition, CONDITIONS, Format, Priority, WishlistItem } from "@/types";
 import { useState } from "react";
+import { PixelHeart } from "@/icons";
 
 const priorityColors: Record<Priority, string> = { low: '#91C9AD', medium: '#F2C66D', high: '#E87575' }
 
@@ -25,7 +26,8 @@ export default function Wishlist({ onMoveToCollection, onAddWishlist }: { onMove
       {/* Summary bar */}
       <div className="card-pixel" style={{ background: '#2a2845', padding: '16px 20px', marginBottom: 24, display: 'flex', gap: 32, alignItems: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-          <span style={{ fontSize: 28, opacity: 0.5 }}>♥</span>
+          <span style={{ fontSize: 28 }}><PixelHeart size={28} color="#FFF2D5" />
+          </span>
           <div>
             <div style={{ fontFamily: 'Press Start 2P', fontSize: 16, color: '#FFF2D5' }}>{wishlist.length}</div>
             <div style={{ fontSize: 12, color: '#A69BC8' }}>Total Items</div>
@@ -41,7 +43,7 @@ export default function Wishlist({ onMoveToCollection, onAddWishlist }: { onMove
           <div style={{ fontFamily: 'Press Start 2P', fontSize: 16, color: '#E87575' }}>{highCount}</div>
           <div style={{ fontSize: 12, color: '#A69BC8' }}>High Priority</div>
         </div>
-        <button className="btn-pixel" onClick={() => { }} style={{ marginLeft: 'auto', background: '#F4A987', color: '#24243A', padding: '9px 16px' }}>+ ADD TO WISHLIST</button>
+        <a href="discover" className="btn-pixel" onClick={() => { }} style={{ marginLeft: 'auto', background: '#F4A987', color: '#24243A', padding: '9px 16px' }}>+ ADD TO WISHLIST</a>
       </div>
 
       {/* Grid */}

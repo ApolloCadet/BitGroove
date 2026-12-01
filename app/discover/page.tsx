@@ -1,7 +1,7 @@
 "use client";
 
 import AlbumForm, { BLANK_FORM } from "@/components/albumForm";
-import { PixelVinyl } from "@/icons";
+import { BitGrooveIcon, PixelVinyl } from "@/icons";
 import { Album, AlbumFormData } from "@/types";
 import { useState } from "react";
 
@@ -58,7 +58,7 @@ export default function Discover({ onSave, onBack }: { onSave: (a: Album) => voi
       {/* Tabs */}
       <div className="flex" style={{ borderBottom: '2px solid rgba(166,155,200,0.15)', marginBottom: 24 }}>
         {([['search', '◎ SEARCH MUSICBRAINZ'], ['custom', '✎ CUSTOM ALBUM']] as const).map(([t, l]) => (
-          <button key={t} onClick={() => setTab(t)} style={{ fontFamily: 'Press Start 2P', fontSize: 8, padding: '12px 20px', background: 'none', border: 'none', cursor: 'pointer', color: tab === t ? '#F2C66D' : '#A69BC8', borderBottom: tab === t ? '2px solid #F2C66D' : '2px solid transparent', marginBottom: -2, transition: 'color 0.15s' }}>{l}</button>
+          <button key={t} onClick={() => setTab(t)} style={{ fontFamily: 'Press Start 2P', fontSize: 12, padding: '12px 20px', background: 'none', border: 'none', cursor: 'pointer', color: tab === t ? '#F2C66D' : '#A69BC8', borderBottom: tab === t ? '2px solid #F2C66D' : '2px solid transparent', marginBottom: -2, transition: 'color 0.15s' }}>{l}</button>
         ))}
       </div>
 
@@ -108,7 +108,7 @@ export default function Discover({ onSave, onBack }: { onSave: (a: Album) => voi
           )}
           {!loading && results.length === 0 && !query && (
             <div style={{ textAlign: 'center', padding: 60, opacity: 0.6 }}>
-              <div style={{ marginBottom: 12, opacity: 0.4 }}><PixelVinyl size={48} color="#A69BC8" /></div>
+              <div style={{ marginBottom: 12, opacity: 0.4 }}><BitGrooveIcon spin size={48} color="#A69BC8" /></div>
               <div style={{ fontFamily: 'Press Start 2P', fontSize: 9, color: '#A69BC8' }}>SEARCH TO DISCOVER</div>
             </div>
           )}
