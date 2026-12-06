@@ -29,7 +29,7 @@ export default function Settings() {
       )}
       <Section title="PROFILE">
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
-          <div><label style={labelStyle}>Display Name</label><input className="input-pixel" style={inputStyle} value={name} onChange={e => setName(e.target.value)} /></div>
+          <div><label style={labelStyle}>Display Name</label><input className="input-pixel" style={inputStyle} value={name} onChange={e => setName(e.target.value)} disabled /></div>
           {/* <div><label style={labelStyle}>Email</label><input className="input-pixel" style={inputStyle} value={email} onChange={e => setEmail(e.target.value)} /></div> */}
         </div>
       </Section>
