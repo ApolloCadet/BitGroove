@@ -1,13 +1,14 @@
 "use client";
 
 import type { Album, WishlistItem } from "@/types";
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
 
 interface AppData {
   albums: Album[];
   wishlist: WishlistItem[];
   loading: boolean;
   error: string | null;
+  refresh: () => Promise<void>;
 }
 
 const AppDataContext = createContext<AppData | null>(null);
@@ -38,36 +39,30 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    let active = true;
-
-    async function loadData() {
-      try {
-        const [loadedAlbums, loadedWishlist] = await Promise.all([
-          fetchCollection<Album>("/api/albums"),
-          fetchCollection<WishlistItem>("/api/wishlist"),
-        ]);
-        if (active) {
-          setAlbums(loadedAlbums);
-          setWishlist(loadedWishlist);
-        }
-      } catch (cause) {
-        if (active) {
-          setError(cause instanceof Error ? cause.message : "Unable to load collection data.");
-        }
-      } finally {
-        if (active) setLoading(false);
-      }
+  const refresh = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const [loadedAlbums, loadedWishlist] = await Promise.all([
+        fetchCollection<Album>("/api/albums"),
+        fetchCollection<WishlistItem>("/api/wishlist"),
+      ]);
+      setAlbums(loadedAlbums);
+      setWishlist(loadedWishlist);
+    } catch (cause) {
+      const message = cause instanceof Error ? cause.message : "Unable to load collection data.";
+      setError(message);
+    } finally {
+      setLoading(false);
     }
-
-    void loadData();
-    return () => {
-      active = false;
-    };
   }, []);
 
+  useEffect(() => {
+    void refresh();
+  }, [refresh]);
+
   return (
-    <AppDataContext.Provider value={{ albums, wishlist, loading, error }}>
+    <AppDataContext.Provider value={{ albums, wishlist, loading, error, refresh }}>
       {children}
     </AppDataContext.Provider>
   );
