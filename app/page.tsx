@@ -4,10 +4,11 @@ import AlbumArt from "@/components/albumArt";
 import StatCard from "@/components/statCard";
 import { useAppData } from "@/components/appDataProvider";
 import { BitGrooveIcon, PixelCassette, PixelCD, PixelHeart, PixelVinyl } from "@/icons";
-import { Album } from "@/types";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
+import { useRouter } from "next/navigation";
 
-export default function Dashboard({ onAlbum }: { onAlbum?: (a: Album) => void }) {
+export default function Dashboard() {
+  const router = useRouter();
   const { albums, wishlist, loading, error } = useAppData();
   if (loading) return <p style={{ padding: 28, color: '#A69BC8' }}>LOADING YOUR COLLECTION…</p>;
   if (error) return <p role="alert" style={{ padding: 28, color: '#E87575' }}>Could not load your collection: {error}</p>;
@@ -53,11 +54,11 @@ export default function Dashboard({ onAlbum }: { onAlbum?: (a: Album) => void })
         <div className="card-pixel" style={{ background: '#2a2845', padding: '20px 22px', maxWidth: 600 }}>
           <div className="flex items-center justify-between" style={{ marginBottom: 16, width: '100%' }}>
             <span style={{ fontFamily: 'Press Start 2P', fontSize: 9, color: '#F2C66D' }}>RECENTLY ADDED</span>
-            <a href="collection" style={{ fontFamily: 'Press Start 2P', fontSize: 7, color: '#A69BC8', background: 'none', border: 'none', cursor: 'pointer' }}>SEE YOUR WHOLE COLLECTION →</a>
+            <a href="/collection" style={{ fontFamily: 'Press Start 2P', fontSize: 7, color: '#A69BC8', background: 'none', border: 'none', cursor: 'pointer' }}>SEE YOUR WHOLE COLLECTION →</a>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
             {recent.map(a => (
-              <div key={a.id} className="cursor-pointer" onClick={() => onAlbum?.(a)} style={{ transition: 'transform 0.1s' }}
+              <div key={a.id} className="cursor-pointer" onClick={() => router.push(`/album?id=${a.id}`)} style={{ transition: 'transform 0.1s' }}
                 onMouseEnter={e => (e.currentTarget as HTMLElement).style.transform = 'translateY(-3px)'}
                 onMouseLeave={e => (e.currentTarget as HTMLElement).style.transform = ''}>
                 <AlbumArt album={a} size="md" />
@@ -94,7 +95,7 @@ export default function Dashboard({ onAlbum }: { onAlbum?: (a: Album) => void })
       <div className="card-pixel" style={{ background: '#2a2845', padding: '20px 22px' }}>
         <div className="flex items-center justify-between" style={{ marginBottom: 16 }}>
           <span style={{ fontFamily: 'Press Start 2P', fontSize: 9, color: '#F4A987' }}>♥ WISHLIST PREVIEW</span>
-          <a href="wishlist" style={{ fontFamily: 'Press Start 2P', fontSize: 7, color: '#A69BC8', background: 'none', border: 'none', cursor: 'pointer' }}>SEE ALL →</a>
+          <a href="/wishlist" style={{ fontFamily: 'Press Start 2P', fontSize: 7, color: '#A69BC8', background: 'none', border: 'none', cursor: 'pointer' }}>SEE ALL →</a>
         </div>
         <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
           {wishlist.slice(0, 4).map(w => (
