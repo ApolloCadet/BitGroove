@@ -1,9 +1,11 @@
 "use client";
 
 import AlbumForm, { BLANK_FORM } from "@/components/albumForm";
+import { useAppData } from "@/components/appDataProvider";
 import { BitGrooveIcon, PixelVinyl } from "@/icons";
 import { Album, AlbumFormData } from "@/types";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 const MOCK_SEARCH_RESULTS = [
   { id: 'm1', title: 'Abbey Road', artist: 'The Beatles', year: 1969, color: '#F2C66D' },
@@ -14,13 +16,16 @@ const MOCK_SEARCH_RESULTS = [
   { id: 'm6', title: 'Horses', artist: 'Patti Smith', year: 1975, color: '#91C9AD' },
 ]
 
-export default function Discover({ onSave, onBack }: { onSave: (a: Album) => void; onBack: () => void }) {
+export default function Discover() {
+  const router = useRouter();
+  const { refresh } = useAppData();
   const [tab, setTab] = useState<'search' | 'custom'>('search')
   const [query, setQuery] = useState('')
   const [loading, setLoading] = useState(false)
   const [results, setResults] = useState<typeof MOCK_SEARCH_RESULTS>([])
   const [selected, setSelected] = useState<(typeof MOCK_SEARCH_RESULTS)[0] | null>(null)
   const [saved, setSaved] = useState(false)
+  const [saveError, setSaveError] = useState<string | null>(null)
 
   const doSearch = () => {
     if (!query.trim()) return
@@ -29,7 +34,7 @@ export default function Discover({ onSave, onBack }: { onSave: (a: Album) => voi
     setTimeout(() => { setLoading(false); setResults(MOCK_SEARCH_RESULTS.filter(r => r.title.toLowerCase().includes(query.toLowerCase()) || r.artist.toLowerCase().includes(query.toLowerCase()) || query.length > 1)) }, 900)
   }
 
-  const handleSave = (form: AlbumFormData) => {
+  const handleSave = async (form: AlbumFormData) => {
     const album: Album = {
       id: Date.now(),
       title: form.title, artist: form.artist, year: parseInt(form.year) || 2024,
@@ -40,8 +45,27 @@ export default function Discover({ onSave, onBack }: { onSave: (a: Album) => voi
       color: selected?.color ?? '#A69BC8',
       addedDate: new Date().toISOString().slice(0, 10),
     }
-    onSave(album)
-    setSaved(true)
+    setSaveError(null)
+    try {
+      const response = await fetch("/api/albums", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(album),
+      })
+      if (!response.ok) {
+        const body: unknown = await response.json()
+        const message =
+          typeof body === "object" && body !== null && "error" in body &&
+          typeof body.error === "string"
+            ? body.error
+            : `Could not save album (${response.status}).`
+        throw new Error(message)
+      }
+      setSaved(true)
+      void refresh()
+    } catch (error) {
+      setSaveError(error instanceof Error ? error.message : "Could not save album.")
+    }
   }
 
   if (saved) return (
@@ -49,7 +73,7 @@ export default function Discover({ onSave, onBack }: { onSave: (a: Album) => voi
       <div style={{ fontSize: 48, marginBottom: 16 }}>🎵</div>
       <div style={{ fontFamily: 'Press Start 2P', fontSize: 12, color: '#91C9AD', marginBottom: 12, textShadow: '2px 2px 0 rgba(0,0,0,0.4)' }}>ADDED TO COLLECTION!</div>
       <p style={{ color: '#A69BC8', fontSize: 14, marginBottom: 24 }}>Your album has been saved successfully.</p>
-      <button className="btn-pixel" onClick={onBack} style={{ background: '#91C9AD', color: '#24243A', padding: '10px 20px' }}>VIEW COLLECTION →</button>
+      <button className="btn-pixel" onClick={() => router.push('/collection')} style={{ background: '#91C9AD', color: '#24243A', padding: '10px 20px' }}>VIEW COLLECTION →</button>
     </div>
   )
 
@@ -138,6 +162,7 @@ export default function Discover({ onSave, onBack }: { onSave: (a: Album) => voi
           <AlbumForm onSave={handleSave} onCancel={() => setTab('search')} />
         </div>
       )}
+      {saveError && <p role="alert" style={{ color: '#E87575', marginTop: 16 }}>{saveError}</p>}
     </div>
   )
 }
