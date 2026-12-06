@@ -5,10 +5,11 @@ import AlbumCardList from "@/components/albumCardList";
 import { useAppData } from "@/components/appDataProvider";
 import StatCard from "@/components/statCard";
 import { BitGrooveIcon, PixelCassette, PixelCD, PixelVinyl } from "@/icons";
-import { Album } from "@/types";
 import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 
-export default function Collection({ onAlbum, onAddAlbum }: { onAlbum?: (a: Album) => void; onAddAlbum?: () => void }) {
+export default function Collection() {
+  const router = useRouter();
   const { albums, wishlist, loading, error } = useAppData();
 
   const vinylCount = albums.filter(a => a.format === 'vinyl').length
@@ -88,15 +89,15 @@ export default function Collection({ onAlbum, onAddAlbum }: { onAlbum?: (a: Albu
           </div>
           <div style={{ fontFamily: 'Press Start 2P', fontSize: 10, color: '#A69BC8', marginBottom: 12 }}>NO ALBUMS FOUND</div>
           <p style={{ color: '#A69BC8', fontSize: 14, marginBottom: 20 }}>Try adjusting your filters or add your first album.</p>
-          <button className="btn-pixel" onClick={() => onAddAlbum?.()} style={{ background: '#E87575', color: '#FFF2D5', padding: '10px 20px' }}>ADD YOUR FIRST ALBUM</button>
+          <button className="btn-pixel" onClick={() => router.push('/discover')} style={{ background: '#E87575', color: '#FFF2D5', padding: '10px 20px' }}>ADD YOUR FIRST ALBUM</button>
         </div>
       ) : view === 'grid' ? (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: 16 }}>
-          {filtered.map(a => <AlbumCardGrid key={a.id} album={a} onClick={() => onAlbum?.(a)} />)}
+          {filtered.map(a => <AlbumCardGrid key={a.id} album={a} onClick={() => router.push(`/album?id=${a.id}`)} />)}
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          {filtered.map(a => <AlbumCardList key={a.id} album={a} onClick={() => onAlbum?.(a)} />)}
+          {filtered.map(a => <AlbumCardList key={a.id} album={a} onClick={() => router.push(`/album?id=${a.id}`)} />)}
         </div>
       )}
     </div>
