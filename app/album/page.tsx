@@ -59,11 +59,10 @@ export default function AlbumDetail() {
             <button className="btn-pixel" onClick={() => router.push(`/edit-album?id=${album.id}`)} style={{ background: '#F2C66D', color: '#24243A', padding: '9px', width: '100%' }}>✎ EDIT ALBUM</button>
             <button className="btn-pixel" onClick={() => setShowDeleteConfirm(true)} style={{ background: 'transparent', color: '#E87575', border: '2px solid #E87575', padding: '9px', width: '100%' }}>✕ DELETE</button>
           </div>
-          {/* Wishlist check */}
-          <div className="card-pixel" style={{ background: '#2a2845', padding: 14, marginTop: 16 }}>
+          {/* <div className="card-pixel" style={{ background: '#2a2845', padding: 14, marginTop: 16 }}>
             <div style={{ fontFamily: 'Press Start 2P', fontSize: 7, color: '#F4A987', marginBottom: 8 }}>♥ WISHLIST</div>
             <div style={{ fontSize: 12, color: '#A69BC8' }}>Not in your wishlist</div>
-          </div>
+          </div> */}
           {deleteError && <p role="alert" style={{ color: '#E87575', fontSize: 12, marginTop: 12 }}>{deleteError}</p>}
         </div>
 
