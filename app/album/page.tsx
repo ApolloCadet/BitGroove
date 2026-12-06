@@ -1,17 +1,53 @@
+"use client";
+
 import AlbumArt from "@/components/albumArt";
 import FormatBadge from "@/components/formatBadge";
 import StarRating from "@/components/starRating";
-import { Album } from "@/types";
-"use client";
+import { useAppData } from "@/components/appDataProvider";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useState } from "react";
 
-import { useState } from "react"
-
-export default function AlbumDetail({ album, onBack, onEdit, onDelete }: { album: Album; onBack: () => void; onEdit: (a: Album) => void; onDelete: (id: number) => void }) {
+export default function AlbumDetail() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const { albums, loading, error, refresh } = useAppData();
+  const albumId = Number(searchParams.get("id"));
+  const album = albums.find((item) => item.id === albumId);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
+  const [deleteError, setDeleteError] = useState<string | null>(null)
+
+  const deleteAlbum = async () => {
+    if (!album) return;
+
+    setDeleteError(null);
+    try {
+      const response = await fetch(`/api/albums/${album.id}`, { method: "DELETE" });
+      if (!response.ok) {
+        const body: unknown = await response.json();
+        const message =
+          typeof body === "object" && body !== null && "error" in body &&
+            typeof body.error === "string"
+            ? body.error
+            : `Could not delete album (${response.status}).`;
+        throw new Error(message);
+      }
+
+      await refresh();
+      router.push("/collection");
+    } catch (cause) {
+      setDeleteError(cause instanceof Error ? cause.message : "Could not delete album.");
+    }
+  };
+
+  if (loading) return <p style={{ padding: 28, color: '#A69BC8' }}>LOADING ALBUM…</p>;
+  if (error) return <p role="alert" style={{ padding: 28, color: '#E87575' }}>Could not load this album: {error}</p>;
+  if (!Number.isSafeInteger(albumId) || albumId < 1 || !album) {
+    return <p style={{ padding: 28, color: '#A69BC8' }}>Album not found.</p>;
+  }
 
   return (
     <div style={{ padding: '24px 28px 40px' }}>
-      <button onClick={onBack} style={{ fontFamily: 'Press Start 2P', fontSize: 8, color: '#A69BC8', background: 'none', border: 'none', cursor: 'pointer', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 6 }}>
+      <button onClick={() => router.push("/collection")} style={{ fontFamily: 'Press Start 2P', fontSize: 8, color: '#A69BC8', background: 'none', border: 'none', cursor: 'pointer', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 6 }}>
         ← BACK TO COLLECTION
       </button>
 
@@ -20,7 +56,7 @@ export default function AlbumDetail({ album, onBack, onEdit, onDelete }: { album
         <div>
           <AlbumArt album={album} size="lg" />
           <div style={{ marginTop: 16, display: 'flex', gap: 8, flexDirection: 'column' }}>
-            <button className="btn-pixel" onClick={() => onEdit(album)} style={{ background: '#F2C66D', color: '#24243A', padding: '9px', width: '100%' }}>✎ EDIT ALBUM</button>
+            <button className="btn-pixel" onClick={() => router.push(`/edit-album?id=${album.id}`)} style={{ background: '#F2C66D', color: '#24243A', padding: '9px', width: '100%' }}>✎ EDIT ALBUM</button>
             <button className="btn-pixel" onClick={() => setShowDeleteConfirm(true)} style={{ background: 'transparent', color: '#E87575', border: '2px solid #E87575', padding: '9px', width: '100%' }}>✕ DELETE</button>
           </div>
           {/* Wishlist check */}
@@ -28,6 +64,7 @@ export default function AlbumDetail({ album, onBack, onEdit, onDelete }: { album
             <div style={{ fontFamily: 'Press Start 2P', fontSize: 7, color: '#F4A987', marginBottom: 8 }}>♥ WISHLIST</div>
             <div style={{ fontSize: 12, color: '#A69BC8' }}>Not in your wishlist</div>
           </div>
+          {deleteError && <p role="alert" style={{ color: '#E87575', fontSize: 12, marginTop: 12 }}>{deleteError}</p>}
         </div>
 
         {/* Right: Details */}
@@ -83,7 +120,7 @@ export default function AlbumDetail({ album, onBack, onEdit, onDelete }: { album
             <p style={{ color: '#A69BC8', fontSize: 14, marginBottom: 24 }}>Remove <strong style={{ color: '#FFF2D5' }}>{album.title}</strong> from your collection? This cannot be undone.</p>
             <div className="flex gap-3 justify-center">
               <button className="btn-pixel" onClick={() => setShowDeleteConfirm(false)} style={{ background: 'transparent', border: '2px solid rgba(166,155,200,0.3)', color: '#A69BC8', padding: '9px 18px' }}>CANCEL</button>
-              <button className="btn-pixel" onClick={() => { onDelete(album.id); setShowDeleteConfirm(false); onBack() }} style={{ background: '#E87575', color: '#FFF2D5', padding: '9px 18px' }}>DELETE</button>
+              <button className="btn-pixel" onClick={() => void deleteAlbum()} style={{ background: '#E87575', color: '#FFF2D5', padding: '9px 18px' }}>DELETE</button>
             </div>
           </div>
         </div>

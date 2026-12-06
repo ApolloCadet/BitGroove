@@ -10,11 +10,12 @@ const titles: Record<string, string> = {
   "/statistics": "Statistics",
   "/settings": "Settings",
   "/account": "Account",
-  "/add-album": "Add Album",
+  "/edit-album": "Edit Album",
 };
 
 export function Header() {
   const pathname = usePathname();
+  console.log(pathname);
   const title = titles[pathname] || "Bit Groove";
 
   return (
