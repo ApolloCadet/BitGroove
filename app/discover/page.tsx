@@ -2,19 +2,20 @@
 
 import AlbumForm, { BLANK_FORM } from "@/components/albumForm";
 import { useAppData } from "@/components/appDataProvider";
-import { BitGrooveIcon, PixelVinyl } from "@/icons";
+import { BitGrooveIcon } from "@/icons";
 import { Album, AlbumFormData } from "@/types";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-const MOCK_SEARCH_RESULTS = [
-  { id: 'm1', title: 'Abbey Road', artist: 'The Beatles', year: 1969, color: '#F2C66D' },
-  { id: 'm2', title: 'The Dark Side of the Moon', artist: 'Pink Floyd', year: 1973, color: '#91C9AD' },
-  { id: 'm3', title: 'Blonde on Blonde', artist: 'Bob Dylan', year: 1966, color: '#E87575' },
-  { id: 'm4', title: 'What\'s Going On', artist: 'Marvin Gaye', year: 1971, color: '#F4A987' },
-  { id: 'm5', title: 'Exile on Main St.', artist: 'The Rolling Stones', year: 1972, color: '#A69BC8' },
-  { id: 'm6', title: 'Horses', artist: 'Patti Smith', year: 1975, color: '#91C9AD' },
-]
+const RESULT_COLORS = ['#F2C66D', '#91C9AD', '#E87575', '#F4A987', '#A69BC8']
+
+interface SearchResult {
+  id: string;
+  title: string;
+  artist: string;
+  year: number | null;
+  color: string;
+}
 
 export default function Discover() {
   const router = useRouter();
@@ -22,16 +23,53 @@ export default function Discover() {
   const [tab, setTab] = useState<'search' | 'custom'>('search')
   const [query, setQuery] = useState('')
   const [loading, setLoading] = useState(false)
-  const [results, setResults] = useState<typeof MOCK_SEARCH_RESULTS>([])
-  const [selected, setSelected] = useState<(typeof MOCK_SEARCH_RESULTS)[0] | null>(null)
+  const [results, setResults] = useState<SearchResult[]>([])
+  const [selected, setSelected] = useState<SearchResult | null>(null)
+  const [searchError, setSearchError] = useState<string | null>(null)
   const [saved, setSaved] = useState(false)
   const [saveError, setSaveError] = useState<string | null>(null)
 
-  const doSearch = () => {
-    if (!query.trim()) return
+  const doSearch = async () => {
+    const searchTerm = query.trim()
+    if (!searchTerm || loading) return
     setLoading(true)
     setResults([])
-    setTimeout(() => { setLoading(false); setResults(MOCK_SEARCH_RESULTS.filter(r => r.title.toLowerCase().includes(query.toLowerCase()) || r.artist.toLowerCase().includes(query.toLowerCase()) || query.length > 1)) }, 900)
+    setSearchError(null)
+    try {
+      const response = await fetch(`/api/musicbrainz?query=${encodeURIComponent(searchTerm)}`)
+      const body: unknown = await response.json()
+      if (!response.ok) {
+        const message =
+          typeof body === "object" && body !== null && "error" in body &&
+          typeof body.error === "string"
+            ? body.error
+            : `Search failed (${response.status}).`
+        throw new Error(message)
+      }
+
+      if (
+        typeof body !== "object" || body === null || !("results" in body) ||
+        !Array.isArray(body.results)
+      ) {
+        throw new Error("MusicBrainz returned an invalid search response.")
+      }
+
+      setResults(body.results.map((result, index) => {
+        if (
+          typeof result !== "object" || result === null ||
+          typeof result.id !== "string" || typeof result.title !== "string" ||
+          typeof result.artist !== "string" ||
+          (typeof result.year !== "number" && result.year !== null)
+        ) {
+          throw new Error("MusicBrainz returned an invalid search result.")
+        }
+        return { ...result, color: RESULT_COLORS[index % RESULT_COLORS.length] }
+      }))
+    } catch (error) {
+      setSearchError(error instanceof Error ? error.message : "MusicBrainz search failed.")
+    } finally {
+      setLoading(false)
+    }
   }
 
   const handleSave = async (form: AlbumFormData) => {
@@ -116,7 +154,7 @@ export default function Discover() {
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: 13, fontWeight: 700, color: '#FFF2D5', marginBottom: 2 }}>{r.title}</div>
-                    <div style={{ fontSize: 12, color: '#A69BC8', marginBottom: 8 }}>{r.artist} · {r.year}</div>
+                    <div style={{ fontSize: 12, color: '#A69BC8', marginBottom: 8 }}>{r.artist} · {r.year ?? 'Year unknown'}</div>
                     <button className="btn-pixel" onClick={() => setSelected(r)} style={{ background: '#E87575', color: '#FFF2D5', padding: '5px 10px', fontSize: 7 }}>SELECT ▶</button>
                   </div>
                 </div>
@@ -125,8 +163,12 @@ export default function Discover() {
           )}
           {!loading && results.length === 0 && query && (
             <div style={{ textAlign: 'center', padding: 60 }}>
-              <div style={{ fontFamily: 'Press Start 2P', fontSize: 9, color: '#A69BC8', marginBottom: 12 }}>NO RESULTS</div>
-              <p style={{ color: '#A69BC8', fontSize: 14, marginBottom: 16 }}>Try a different search or add it manually.</p>
+              <div style={{ fontFamily: 'Press Start 2P', fontSize: 9, color: searchError ? '#E87575' : '#A69BC8', marginBottom: 12 }}>
+                {searchError ? 'SEARCH FAILED' : 'NO RESULTS'}
+              </div>
+              <p role={searchError ? "alert" : undefined} style={{ color: '#A69BC8', fontSize: 14, marginBottom: 16 }}>
+                {searchError ?? 'Try a different search or add it manually.'}
+              </p>
               <button className="btn-pixel" onClick={() => setTab('custom')} style={{ background: 'transparent', border: '2px solid #A69BC8', color: '#A69BC8', padding: '9px 18px' }}>ADD MANUALLY</button>
             </div>
           )}
@@ -147,12 +189,12 @@ export default function Discover() {
             </div>
             <div>
               <div style={{ fontSize: 15, fontWeight: 700, color: '#FFF2D5' }}>{selected.title}</div>
-              <div style={{ fontSize: 13, color: '#A69BC8' }}>{selected.artist} · {selected.year}</div>
+              <div style={{ fontSize: 13, color: '#A69BC8' }}>{selected.artist} · {selected.year ?? 'Year unknown'}</div>
             </div>
             <button onClick={() => setSelected(null)} style={{ marginLeft: 'auto', background: 'none', border: 'none', color: '#A69BC8', cursor: 'pointer', fontSize: 18 }}>✕</button>
           </div>
           <div style={{ fontFamily: 'Press Start 2P', fontSize: 9, color: '#F2C66D', marginBottom: 18 }}>ENTER COLLECTION DETAILS</div>
-          <AlbumForm initial={{ ...BLANK_FORM, title: selected.title, artist: selected.artist, year: selected.year.toString() }} onSave={handleSave} onCancel={() => setSelected(null)} />
+          <AlbumForm initial={{ ...BLANK_FORM, title: selected.title, artist: selected.artist, year: selected.year?.toString() ?? '' }} onSave={handleSave} onCancel={() => setSelected(null)} />
         </div>
       )}
 
