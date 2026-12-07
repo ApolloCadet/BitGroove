@@ -25,7 +25,7 @@ export default function Dashboard() {
   return (
     <div style={{ padding: '28px 28px 40px' }}>
       {/* Greeting */}
-      <div style={{ marginBottom: 28, display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+      <div style={{ marginBottom: 28, display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap-reverse' }}>
         <div>
           <div style={{ fontFamily: 'Press Start 2P', fontSize: 9, color: '#A69BC8', marginBottom: 8 }}>♪ WELCOME BACK</div>
           <h2 style={{ fontFamily: 'Press Start 2P', fontSize: 18, color: '#FFF2D5', margin: 0, textShadow: '3px 3px 0 rgba(0,0,0,0.4)' }}>Apollo! <span style={{ color: '#F2C66D' }}>★</span></h2>
@@ -93,7 +93,7 @@ export default function Dashboard() {
 
       {/* Wishlist preview */}
       <div className="card-pixel" style={{ background: '#2a2845', padding: '20px 22px' }}>
-        <div className="flex items-center justify-between" style={{ marginBottom: 16 }}>
+        <div className="flex items-center justify-between" style={{ marginBottom: 16, flexWrap: 'wrap' }}>
           <span style={{ fontFamily: 'Press Start 2P', fontSize: 9, color: '#F4A987' }}>♥ WISHLIST PREVIEW</span>
           <a href="/wishlist" style={{ fontFamily: 'Press Start 2P', fontSize: 7, color: '#A69BC8', background: 'none', border: 'none', cursor: 'pointer' }}>SEE ALL →</a>
         </div>
@@ -104,7 +104,7 @@ export default function Dashboard() {
                 <span style={{ fontFamily: 'Press Start 2P', fontSize: 8, color: w.color }}>{w.title[0]}</span>
               </div>
               <div style={{ minWidth: 0 }}>
-                <div style={{ fontSize: 12, fontWeight: 700, color: '#FFF2D5', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{w.title}</div>
+                <div style={{ fontSize: 12, fontWeight: 700, color: '#FFF2D5', overflow: 'hidden', textOverflow: 'ellipsis', }}>{w.title}</div>
                 <div style={{ fontSize: 11, color: '#A69BC8' }}>{w.artist}</div>
                 <span style={{ fontFamily: 'Press Start 2P', fontSize: 6, padding: '1px 4px', background: w.priority === 'high' ? '#E8757522' : w.priority === 'medium' ? '#F2C66D22' : '#91C9AD22', color: w.priority === 'high' ? '#E87575' : w.priority === 'medium' ? '#F2C66D' : '#91C9AD', border: `1px solid currentColor` }}>{w.priority.toUpperCase()}</span>
               </div>

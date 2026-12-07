@@ -40,7 +40,7 @@ export default function Statistics() {
   return (
     <div style={{ padding: '24px 28px 40px' }}>
       {/* Top stats */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16, marginBottom: 28 }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginBottom: 28 }}>
         <StatCard label="Albums Owned" value={total} color="#F2C66D" icon={<PixelVinyl size={24} color="#F2C66D" />} />
         <StatCard label="Top Artist" value={topArtist.split(' ').slice(-1)[0]} sub={topArtist} color="#A69BC8" icon={<PixelNote size={22} color="#A69BC8" />} />
         <StatCard label="Total Spent" value={`$${totalSpent}`} color="#91C9AD" icon={<span style={{ fontSize: 22, color: '#91C9AD' }}><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32">
@@ -54,7 +54,7 @@ export default function Statistics() {
         <StatCard label="Avg Rating" value={`${avgRating}★`} color="#F4A987" icon={<PixelStar size={22} color="#F4A987" />} />
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, marginBottom: 20 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(250px, 100%), 1fr))', gap: 20, marginBottom: 20 }}>
         {/* Donut chart */}
         <div className="card-pixel" style={{ background: '#2a2845', padding: '20px 22px' }}>
           <div style={{ fontFamily: 'Press Start 2P', fontSize: 9, color: '#F2C66D', marginBottom: 16 }}>FORMAT DISTRIBUTION</div>

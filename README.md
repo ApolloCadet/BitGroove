@@ -1,5 +1,7 @@
 # vinext app
 
+[LIVE LINK](https://bitgroove.erinballinger.com)
+
 This project was created with create-vinext-app.
 
 ## Scripts
@@ -30,8 +32,8 @@ The API stores owned albums in `albums` and wishlist entries in `wishlist_items`
 - `GET /api/albums/:id`, `PATCH /api/albums/:id`, and `DELETE /api/albums/:id`
 - `GET /api/wishlist` and `POST /api/wishlist`
 - `GET /api/wishlist/:id`, `PATCH /api/wishlist/:id`, and `DELETE /api/wishlist/:id`
+- `GET /api/musicbrainz?query=...` searches MusicBrainz release groups for the discover page.
 
 The dashboard, collection, wishlist, and statistics pages load their data from the corresponding GET endpoints on the client. API failures are shown in the page instead of silently falling back to sample data.
 
 POST requests accept JSON matching the corresponding `Album` or `WishlistItem` fields, except the server generates each item's `id` and album `addedDate`. Album `tracks`, `notes`, and `color`, and wishlist `color`, are optional. PATCH requests accept any subset of mutable fields. Since this is a single shared self-hosted collection, no per-user ownership is applied.
-

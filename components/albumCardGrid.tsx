@@ -16,7 +16,7 @@ export default function AlbumCardGrid({ album, onClick }: { album: Album; onClic
       <div style={{ padding: '10px 12px 12px' }}>
         <div style={{ fontSize: 13, fontWeight: 700, color: '#FFF2D5', marginBottom: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{album.title}</div>
         <div style={{ fontSize: 12, color: '#A69BC8', marginBottom: 6, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{album.artist}</div>
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between flex-wrap gap-y-2">
           <FormatBadge format={album.format} />
           <StarRating rating={album.rating} />
         </div>
