@@ -195,7 +195,7 @@ export default function Wishlist() {
       </div>
 
       {/* Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(100px, 1fr))', gap: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(170px, 1fr))', gap: 16 }}>
         {wishlist.map(w => (
           <div key={w.id} className="card-pixel" style={{ background: '#2a2845', overflow: 'hidden' }}>
             <div style={{ height: 8, background: priorityColors[w.priority] }} />

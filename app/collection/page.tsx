@@ -92,7 +92,7 @@ export default function Collection() {
           <button className="btn-pixel" onClick={() => router.push('/discover')} style={{ background: '#E87575', color: '#FFF2D5', padding: '10px 20px' }}>ADD YOUR FIRST ALBUM</button>
         </div>
       ) : view === 'grid' ? (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(100px, 1fr))', gap: 16 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(170px, 1fr))', gap: 16 }}>
           {filtered.map(a => <AlbumCardGrid key={a.id} album={a} onClick={() => router.push(`/album?id=${a.id}`)} />)}
         </div>
       ) : (
